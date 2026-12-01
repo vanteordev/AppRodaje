@@ -2,7 +2,7 @@
 
 > **Documento vivo.** Recoge todas las decisiones vigentes y manda sobre la especificación inicial (`../CLAUDE.md`). Antes de hacer nada, lee también [BITACORA.md](BITACORA.md) y [PRUEBAS.md](PRUEBAS.md), y las reglas comunes de `../../_comun/`.
 > Última actualización: 2026-12-01 (sesión 1).
-> El usuario delegó en Claude el alcance del MVP ("deja volar tu imaginación, lo más completo posible y que se diferencie"). Las suposiciones están en el §11, **pendientes de revisar con él**.
+> El usuario delegó en Claude el alcance del MVP ("deja volar tu imaginación, lo más completo posible y que se diferencie"). Las suposiciones están en el §11; el tiempo, la monetización y el repositorio ya están confirmados.
 
 ---
 
@@ -51,11 +51,11 @@ App para llevar el mantenimiento de **todos tus vehículos** (coches, motos, cic
 - Km: 4 avisos futuros el día elegido cada 7, 14 o 30 días; si ya se actualizaron, se salta el periodo.
 - Tiempo: aviso una hora después de que acabe la lluvia prevista (entre 9:00 y 22:00), solo con motos de cadena.
 
-## 5. Tiempo (excepción a "todo local", **pendiente de confirmar con el usuario**)
+## 5. Tiempo (excepción a "todo local", **confirmada por el usuario el 2026-12-01**)
 
 MET Norway Locationforecast 2.0 (gratis también para uso comercial, CC BY 4.0). Opcional, premium y desactivado por defecto. Ubicación aproximada (provincia o 2 decimales), solo con la app abierta, como mucho cada 3 h o lo que diga `Expires`, `If-Modified-Since`, User-Agent con el nombre de la app y contacto. Si el tráfico creciera mucho, MET pide un proxy con caché.
 
-## 6. Monetización (propuesta de Claude, pendiente de revisar)
+## 6. Monetización (confirmada por el usuario el 2026-12-01; los precios finales se deciden al final)
 
 - **Gratis:** 1 vehículo con todo lo esencial, OCR, copia de seguridad, lista "viaje largo", gasto anual y CSV.
 - **Premium:** vehículos sin límite, informes completos, PDF del historial, tiempo, todas las listas.
@@ -78,6 +78,7 @@ MET Norway Locationforecast 2.0 (gratis también para uso comercial, CC BY 4.0).
 | Ubicación | `expo-location` (solo primer plano, precisión mínima; ubicación precisa y en segundo plano bloqueadas en Android) |
 | PDF / compartir | `expo-print`, `expo-sharing` |
 | Pruebas | Jest 30 + jest-expo, sql.js, Testing Library 14 (ver [PRUEBAS.md](PRUEBAS.md)) |
+| Control de versiones | Git + repositorio **privado** https://github.com/vanteordev/AppRodaje (rama `main`), autoría noreply |
 
 ## 9. Estructura del código
 
@@ -103,14 +104,15 @@ vehiculos/
 - Probar en móviles reales: Expo Go para casi todo; **development build** (EAS) para el OCR.
 - Ajustar la lectura del permiso con fotos reales de permisos (formato antiguo y nuevo) y de miDGT.
 - Suscripción real, datos del titular, web con los textos legales, icono y nombre definitivos.
-- Repositorio en GitHub (confirmar el nombre con el usuario).
 - v2: GPS de trayectos, OBD-II, planes por modelo, OCR de facturas, widgets, guía de testigos y de accidente.
 
 ## 11. Suposiciones de Claude (revisar con el usuario)
 
-1. Nombre **Rodaje**, color azul `#2457C5`.
-2. Monetización del §6 (1 vehículo gratis; premium sin anuncios) y precios.
-3. **Tiempo con MET Norway** como excepción a "todo local" (§5).
+Confirmado el 2026-12-01: tiempo con MET Norway (§5), monetización (§6) y repositorio `AppRodaje`. Nombre y color: se revisan más adelante.
+
+1. Nombre **Rodaje**, color azul `#2457C5` (provisionales; el usuario los revisará más tarde).
+2. Precios orientativos del §6.
+3. (Confirmado) Tiempo con MET Norway.
 4. Intervalos del plan base (CLAUDE.md §6.3) como orientativos; el usuario los ajusta a su manual.
 5. Avisos a las 10:00, recordatorio de km los domingos (elegible).
 6. La lectura del permiso no guarda al titular.

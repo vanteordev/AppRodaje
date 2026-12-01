@@ -46,3 +46,17 @@ Registro cronológico de lo hecho. Lo más reciente, abajo.
 2. Probarla en Expo Go en su móvil (todo salvo el OCR) y anotar lo que quiera cambiar.
 3. Confirmar el nombre del repositorio y subirlo a GitHub (privado).
 4. Development build para probar el OCR del permiso y del cuentakilómetros con fotos reales.
+
+## Sesión 1 (continuación, 2026-12-01): decisiones del usuario y repositorio
+
+- **Confirmado por el usuario:**
+  - el tiempo con MET Norway como excepción a "todo local" ("esos datos se pueden enviar sin problema");
+  - la monetización propuesta (1 vehículo gratis, premium sin anuncios);
+  - el repositorio se llama **AppRodaje**.
+- **Pendiente:** el nombre comercial y el color se revisarán más adelante (de momento, Rodaje y azul `#2457C5`).
+- Actualizados `docs/PROYECTO.md` (§5, §6, §8, §10 y §11) y `../_comun/REGLAS.md` (excepción confirmada).
+- `gh repo create AppRodaje --private --source . --push`.
+
+### Siguiente paso
+1. Probarla en Expo Go en el móvil (docs/PRUEBAS.md §2) y anotar los cambios que quiera el usuario.
+2. Development build para probar el OCR del permiso y del cuentakilómetros con fotos reales.
