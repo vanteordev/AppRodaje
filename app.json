@@ -1,0 +1,69 @@
+{
+  "expo": {
+    "name": "Rodaje",
+    "slug": "vehiculos",
+    "scheme": "rodaje",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.vanteordev.rodaje",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.vanteordev.rodaje",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6EDFA",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-sqlite",
+      "expo-font",
+      "expo-image",
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Rodaje usa las fotos que eliges para leer el permiso de circulación o el cuentakilómetros y para guardar facturas y documentos. Todo se queda en tu móvil.",
+          "cameraPermission": "Rodaje usa la cámara para leer el permiso de circulación y el cuentakilómetros, y para fotografiar facturas y documentos. Las fotos se leen en tu móvil.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Solo si eliges usar tu ubicación para la previsión del tiempo: se usa una vez, de forma aproximada, para recordarte engrasar la cadena cuando llueve.",
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#2457C5"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

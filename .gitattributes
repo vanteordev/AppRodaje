@@ -1,0 +1,11 @@
+# Saltos de línea uniformes (LF) en el repositorio, independientemente del sistema operativo
+* text=auto eol=lf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.ttf binary
+*.otf binary
