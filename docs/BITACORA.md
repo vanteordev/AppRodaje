@@ -60,3 +60,11 @@ Registro cronológico de lo hecho. Lo más reciente, abajo.
 ### Siguiente paso
 1. Probarla en Expo Go en el móvil (docs/PRUEBAS.md §2) y anotar los cambios que quiera el usuario.
 2. Development build para probar el OCR del permiso y del cuentakilómetros con fotos reales.
+
+## Sesión 2 (2026-12-01): primera prueba en Expo Go (iPhone)
+
+- **Error al abrir "Nuevo vehículo":** `Cannot find native module 'ExpoTextExtractor'`. El índice de `expo-text-extractor` llama a `requireNativeModule` al cargarse; aunque `lib/ocr.ts` lo capturaba con `try`, Metro lo mostraba como error en pantalla.
+- **Solución:** `lib/ocr.ts` ya no importa el paquete; usa `requireOptionalNativeModule('ExpoTextExtractor')` de `expo` (devuelve null en Expo Go) y llama al módulo nativo con la ruta sin `file://`, como hace el paquete. En Expo Go se muestra el texto de "escribe los datos".
+- Los avisos de `expo-notifications` en Expo Go son normales: los avisos remotos (push) no existen en Expo Go, pero la app solo usa avisos locales, que en iPhone funcionan. Desaparecen con la development build.
+- Verificación: tsc y lint sin errores; 69 pruebas en verde.
+- Siguiente paso: que el usuario siga el recorrido de PRUEBAS.md §2.

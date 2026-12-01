@@ -1,18 +1,23 @@
 /**
- * Reconocimiento de texto EN EL MÓVIL (Apple Vision en iPhone, Google ML Kit en Android) con
- * expo-text-extractor. Es un módulo nativo: en Expo Go no existe y la app pide escribir los datos a
- * mano. Se carga con require() dentro de un try para que su ausencia no rompa la app.
+ * Reconocimiento de texto EN EL MÓVIL (Apple Vision en iPhone, Google ML Kit en Android) con el
+ * módulo nativo de expo-text-extractor. En Expo Go el módulo no existe y la app pide escribir los datos
+ * a mano.
+ *
+ * Se usa `requireOptionalNativeModule`, que devuelve null si el módulo no está, en vez de importar el
+ * paquete: su índice llama a `requireNativeModule`, que lanza un error al cargarse en Expo Go y Metro
+ * lo muestra en pantalla aunque se capture.
  */
-type Extractor = { isSupported: boolean; extractTextFromImage: (uri: string) => Promise<string[]> };
+import { requireOptionalNativeModule } from 'expo';
+
+type Extractor = { isSupported: boolean; extractTextFromImage: (path: string) => Promise<string[]> };
 
 let cached: Extractor | null | undefined;
 
 function extractor(): Extractor | null {
   if (cached !== undefined) return cached;
   try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const mod = require('expo-text-extractor') as Extractor;
-    cached = mod.isSupported ? mod : null;
+    const mod = requireOptionalNativeModule<Extractor>('ExpoTextExtractor');
+    cached = mod?.isSupported ? mod : null;
   } catch {
     cached = null;
   }
@@ -27,7 +32,8 @@ export async function readText(uri: string): Promise<string[]> {
   const ex = extractor();
   if (!ex) return [];
   try {
-    return await ex.extractTextFromImage(uri);
+    // El módulo espera la ruta sin "file://" (como hace el propio paquete)
+    return await ex.extractTextFromImage(uri.replace('file://', ''));
   } catch {
     return [];
   }
